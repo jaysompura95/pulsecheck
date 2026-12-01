@@ -1,0 +1,16 @@
+{
+  "name": "swasthya-voice-clinic",
+  "version": "1.0.0",
+  "description": "SwasthyaVaani - Real-Time Vernacular Voice AI Clinic Triage & Pharmacy Copilot powered by Gemini Live API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
