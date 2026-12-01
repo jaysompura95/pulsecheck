@@ -12,6 +12,8 @@
 **Built for PS 04 — Open Innovation: Real-World Voice AI with Google Gemini**  
 *Zero-typing, sub-second, action-oriented voice AI for India's frontline clinics & pharmacy counters.*
 
+### 🔗 Live Prototype: https://pulsecheck-prw8.onrender.com
+
 </div>
 
 ---
