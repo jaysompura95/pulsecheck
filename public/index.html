@@ -3,16 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwasthyaVaani — Real-Time Vernacular Clinic &amp; Pharmacy Voice Copilot</title>
+  <title>PulseCheck — Voice-First Clinic &amp; Meds AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">🩺</div>
+      <div class="brand-icon">
+        <span>⚡</span>
+      </div>
       <div>
-        <h1>SwasthyaVaani <span class="hindi-tag">स्वास्थ्यवाणी</span></h1>
-        <p class="subtitle">Real-Time Vernacular Clinic Triage &amp; Jan Aushadhi Pharmacy Copilot • Gemini Live API</p>
+        <div class="brand-row">
+          <h1>PulseCheck</h1>
+          <span class="tag-pill">voice-first ai</span>
+          <span class="tag-pill outline">gemini live</span>
+        </div>
+        <p class="subtitle">Zero-typing vernacular triage &amp; Jan Aushadhi counter copilot • Hinglish / Tanglish / Hindi</p>
       </div>
     </div>
 
@@ -22,41 +34,44 @@
         <span id="statusText">Disconnected</span>
       </div>
       <div class="pill metric-pill" title="Time to First Audio / Response Latency">
-        <span class="label">Latency</span>
-        <strong id="latencyValue">-- ms</strong>
+        <span class="label">TTFA</span>
+        <strong class="mono" id="latencyValue">-- ms</strong>
       </div>
       <div class="pill metric-pill" title="Mid-sentence Barge-in Interruptions Handled">
         <span class="label">⚡ Barge-ins</span>
-        <strong id="interruptionCount">0</strong>
+        <strong class="mono" id="interruptionCount">0</strong>
       </div>
       <button class="btn btn-outline" id="noiseToggleBtn" title="Simulate noisy Indian PHC clinic background">
         🔊 Noise: <span id="noiseStateLabel">OFF</span>
       </button>
-      <button class="btn btn-outline" id="settingsBtn">⚙️ API &amp; Model</button>
-      <button class="btn btn-outline" id="resetBtn" title="Reset Clinic Demo Database">↺ Reset DB</button>
+      <button class="btn btn-outline" id="settingsBtn">⚙️ API</button>
+      <button class="btn btn-outline" id="resetBtn" title="Reset Clinic Demo Database">↺ Reset</button>
     </div>
   </header>
 
   <main class="workspace">
-    <!-- LEFT: Real-Time Voice & Dialogue Panel -->
+    <!-- LEFT: Real-Time Voice & Dialogue Bento -->
     <section class="panel voice-panel">
       <div class="panel-header">
         <div>
           <h2>Live Voice Counter</h2>
-          <p class="muted">Native audio-to-audio • Hinglish, Hindi, Tanglish, Marathi &amp; Bengali</p>
+          <p class="muted">Native audio-to-audio • speak naturally, interrupt mid-sentence</p>
         </div>
         <span class="badge" id="modeBadge">Ready</span>
       </div>
 
       <div class="voice-stage">
-        <canvas id="waveformCanvas" width="460" height="72"></canvas>
+        <div class="orb-wrap">
+          <div class="voice-orb" id="voiceOrb"></div>
+          <canvas id="waveformCanvas" width="460" height="72"></canvas>
+        </div>
         <div class="mic-controls">
           <button class="mic-btn" id="connectMicBtn">
             <span class="mic-icon">🎙️</span>
-            <span id="micBtnLabel">Start Live Voice Session</span>
+            <span id="micBtnLabel">Go Live (Voice)</span>
           </button>
           <button class="btn btn-danger-outline" id="bargeInBtn" disabled title="Simulate or trigger immediate mid-sentence interruption">
-            ✋ Interrupt / Barge-in
+            ✋ Barge-in
           </button>
         </div>
         <div class="barge-in-banner hidden" id="bargeInBanner">
@@ -65,26 +80,26 @@
       </div>
 
       <div class="quick-scenarios">
-        <div class="scenarios-label">Try Vernacular Scenarios (Live or Demo):</div>
+        <div class="scenarios-label">Quick Vernacular Prompts (Live or Demo)</div>
         <div class="scenario-chips">
           <button class="chip" data-lang="Hinglish" data-prompt="Namaste sister, mera naam Suresh hai, umar 48. Subah se tez bukhaar aur sookhi khansi hai, please doctor ka token bana do.">
             🇮🇳 Hinglish: Triage &amp; Token
           </button>
           <button class="chip" data-lang="Tanglish" data-prompt="Akka, Amma-ku sugar tablet illai. Metformin 500mg stock irukka? Oru 2 strip kudunga.">
-            🇮🇳 Tanglish: Pharmacy Stock &amp; Dispense
+            🇮🇳 Tanglish: Stock &amp; Dispense
           </button>
           <button class="chip" data-lang="Hinglish" data-prompt="Ruko ruko! Bukhaar ke saath abhi thoda saans phool raha hai aur chakkar aa raha hai — urgent check karwana hai.">
-            ⚡ Barge-in: Escalate Red Flag
+            ⚡ Barge-in: Red Flag
           </button>
           <button class="chip" data-lang="Hindi" data-prompt="Doctor sahab ke liye Ramesh ka General Physician appointment 11 baje book kar do aur patient ko Hinglish mein care note save kar do.">
-            📋 Book Slot + Care Note
+            📋 Book + Care Note
           </button>
         </div>
       </div>
 
       <div class="transcript-box" id="transcriptBox">
         <div class="msg system">
-          <strong>System:</strong> Click <em>Start Live Voice Session</em> to stream real-time 16kHz PCM audio to Gemini Live API, or click a vernacular scenario chip above to test immediately (works in both Live API &amp; Demo Simulation mode).
+          <strong>PulseCheck:</strong> Hit <em>Go Live (Voice)</em> to stream 16kHz audio to Gemini Live API, or tap any vernacular chip above to test real backend actions right away.
         </div>
       </div>
 
@@ -92,20 +107,20 @@
         <input
           type="text"
           id="textPromptInput"
-          placeholder="Type Hinglish / Tanglish / Hindi command (or speak into mic)..."
+          placeholder="Drop a Hinglish / Tanglish / Hindi command..."
           autocomplete="off"
         />
-        <button type="submit" class="btn btn-primary">Send</button>
+        <button type="submit" class="btn btn-primary">Send ↗</button>
       </form>
     </section>
 
-    <!-- RIGHT: Real Backend Actions, Clinic State & ROI -->
+    <!-- RIGHT: Live Backend Actions, Clinic State & ROI -->
     <section class="right-column">
       <div class="tabs">
-        <button class="tab active" data-tab="triage">🏥 Triage &amp; Appointments</button>
-        <button class="tab" data-tab="pharmacy">💊 Jan Aushadhi Pharmacy</button>
+        <button class="tab active" data-tab="triage">🏥 Triage &amp; Slots</button>
+        <button class="tab" data-tab="pharmacy">💊 Meds &amp; Stock</button>
         <button class="tab" data-tab="trace">⚡ Action Trace</button>
-        <button class="tab" data-tab="roi">📊 ROI &amp; Care Notes</button>
+        <button class="tab" data-tab="roi">📊 Impact &amp; Notes</button>
       </div>
 
       <!-- TAB 1: Triage & Appointments -->
@@ -178,7 +193,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Recent Dispense Transactions</h3>
+            <h3>Recent Dispense Log</h3>
           </div>
           <div class="table-wrap">
             <table>
@@ -214,7 +229,7 @@
       <div class="tab-content" id="tab-roi">
         <div class="panel">
           <div class="panel-header">
-            <h3>Measurable Impact &amp; Unit Economics (PHC Scale)</h3>
+            <h3>Unit Economics &amp; Scale ROI</h3>
             <span class="badge success">ROI Positive</span>
           </div>
           <div class="roi-grid">
@@ -226,10 +241,10 @@
             <div class="roi-card">
               <div class="roi-label">Cost / Voice Session</div>
               <div class="roi-value">₹0.45</div>
-              <div class="roi-sub">vs ₹18+ manual data-entry cost (97% lower)</div>
+              <div class="roi-sub">vs ₹18+ manual data-entry (97% lower)</div>
             </div>
             <div class="roi-card">
-              <div class="roi-label">Session Actions Completed</div>
+              <div class="roi-label">Session Actions</div>
               <div class="roi-value" id="roiActionsCount">0</div>
               <div class="roi-sub">Zero-typing DB updates in this session</div>
             </div>
@@ -243,7 +258,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Bonus: Shareable Patient Voice Advisories (WhatsApp-Ready)</h3>
+            <h3>Shareable Patient Voice Advisories (WhatsApp-Ready)</h3>
           </div>
           <div class="notes-list" id="notesList"></div>
         </div>
@@ -255,7 +270,7 @@
   <div class="modal hidden" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Gemini Live API Configuration</h3>
+        <h3>Gemini Live API Setup</h3>
         <button class="btn-icon-close" id="closeSettingsBtn">✕</button>
       </div>
       <div class="modal-body">
@@ -272,11 +287,11 @@
           </select>
         </label>
         <p class="muted small-note">
-          If no API key is configured, SwasthyaVaani automatically runs in <strong>Demo Simulation Mode</strong> while still executing real backend clinic &amp; pharmacy database actions.
+          No key yet? PulseCheck runs in <strong>Demo Simulation Mode</strong> while still executing real backend clinic &amp; pharmacy database actions.
         </p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Save &amp; Apply</button>
       </div>
     </div>
   </div>

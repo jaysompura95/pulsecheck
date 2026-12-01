@@ -22,7 +22,7 @@ const state = {
   analyser: null
 };
 
-const SYSTEM_INSTRUCTION = `You are SwasthyaVaani (स्वास्थ्यवाणी), a real-time vernacular voice AI copilot at an Indian Primary Health Centre (PHC) and Jan Aushadhi Pharmacy counter.
+const SYSTEM_INSTRUCTION = `You are PulseCheck, a fast, Gen-Z-friendly, real-time vernacular voice AI copilot at an Indian Primary Health Centre (PHC) and Jan Aushadhi Pharmacy counter.
 You assist ASHA workers, nurses, pharmacists, and patients speaking Hinglish, Hindi, Tanglish, Tamil, Marathi, Bengali, or English.
 Rules:
 1. Keep spoken responses concise, warm, and practical (2-3 sentences max) so busy counter staff can act fast.
@@ -381,7 +381,7 @@ function startWaveformLoop() {
     let x = 8;
     for (let i = 0; i < data.length; i++) {
       const h = Math.max(3, (data[i] / 255) * (canvas.height - 12));
-      ctx.fillStyle = state.isAssistantSpeaking ? '#38bdf8' : '#10b981';
+      ctx.fillStyle = state.isAssistantSpeaking ? '#00d9f5' : '#00f5a0';
       ctx.fillRect(x, (canvas.height - h) / 2, barWidth, h);
       x += canvas.width / data.length;
     }
@@ -493,7 +493,7 @@ async function startLiveSession() {
     ws.send(JSON.stringify(setupMsg));
     state.isLiveConnected = true;
     $('connectMicBtn').classList.add('active');
-    $('micBtnLabel').textContent = 'Stop Live Voice Session';
+    $('micBtnLabel').textContent = 'Stop Live';
     $('bargeInBtn').disabled = false;
     setConnectionStatus('live', 'Live Gemini Audio');
     appendMessage('system', `Connected to Gemini Live API (${effectiveModel}). Speak in Hinglish, Hindi, or Tanglish!`);
@@ -558,7 +558,7 @@ async function startLiveSession() {
     }
 
     if (sc.outputTranscription && sc.outputTranscription.text) {
-      appendMessage('assistant', `<strong>SwasthyaVaani:</strong> ${sc.outputTranscription.text}`);
+      appendMessage('assistant', `<strong>PulseCheck:</strong> ${sc.outputTranscription.text}`);
     }
 
     if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
@@ -595,7 +595,7 @@ function stopLiveSession() {
   }
   flushAudioQueue('Session stopped');
   $('connectMicBtn').classList.remove('active');
-  $('micBtnLabel').textContent = 'Start Live Voice Session';
+  $('micBtnLabel').textContent = 'Go Live (Voice)';
   setConnectionStatus(state.hasEnvKey || state.apiKey ? 'offline' : 'demo', state.hasEnvKey || state.apiKey ? 'Disconnected' : 'Demo Simulation');
 }
 
@@ -689,7 +689,7 @@ async function runDemoSimulation(text, langHint) {
     reply = `Namaste! Suresh ji (48 saal) ka token ${res.result.record.tokenId} ban gaya hai — General Physician queue mein MODERATE priority par hain.`;
   }
 
-  appendMessage('assistant', `<strong>SwasthyaVaani:</strong> ${reply}`);
+  appendMessage('assistant', `<strong>PulseCheck:</strong> ${reply}`);
   speakBrowserFallback(reply);
 }
 

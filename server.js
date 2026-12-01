@@ -191,5 +191,5 @@ wss.on('connection', (clientWs, req) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`SwasthyaVaani Clinic Copilot running at http://localhost:${PORT}`);
+  console.log(`PulseCheck Voice Copilot running at http://localhost:${PORT}`);
 });

@@ -1,7 +1,7 @@
 {
-  "name": "swasthya-voice-clinic",
+  "name": "pulsecheck",
   "version": "1.0.0",
-  "description": "SwasthyaVaani - Real-Time Vernacular Voice AI Clinic Triage & Pharmacy Copilot powered by Gemini Live API",
+  "description": "PulseCheck - Gen-Z Vernacular Voice AI for Clinic Triage & Pharmacy Ops powered by Gemini Live API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
