@@ -635,6 +635,23 @@ th {
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@keyframes rowFlash {
+  0% { background: rgba(0, 245, 160, 0.22); }
+  100% { background: transparent; }
+}
+
+tbody tr:first-child {
+  animation: rowFlash 1.4s ease-out;
 }
 
 .modal {

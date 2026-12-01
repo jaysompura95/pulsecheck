@@ -221,17 +221,33 @@ function renderClinicState(db) {
   const notesList = $('notesList');
   notesList.innerHTML = (db.voiceNotes || [])
     .map(
-      (n) => `
+      (n, idx) => `
       <div class="note-card">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong>${n.patientName}</strong>
           <span class="badge">${n.language}</span>
         </div>
         <div>${n.summary}</div>
+        <div class="note-actions">
+          <button class="btn btn-outline" style="padding:4px 9px;font-size:11px;" onclick="copyCareNote(${idx})">📋 Copy for WhatsApp</button>
+        </div>
       </div>`
     )
     .join('');
+  window.__voiceNotes = db.voiceNotes || [];
 }
+
+window.copyCareNote = async function (idx) {
+  const note = (window.__voiceNotes || [])[idx];
+  if (!note) return;
+  const text = `🩺 *PulseCheck Care Note (${note.patientName})*\n${note.summary}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    appendMessage('system', `📋 Copied WhatsApp care note for <strong>${note.patientName}</strong>.`);
+  } catch {
+    appendMessage('system', text);
+  }
+};
 
 async function fetchClinicState() {
   const res = await fetch('/api/clinic/state');
@@ -738,6 +754,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('connectMicBtn').addEventListener('click', startLiveSession);
   $('bargeInBtn').addEventListener('click', () => flushAudioQueue('Manual Barge-in Triggered'));
   $('noiseToggleBtn').addEventListener('click', toggleClinicNoise);
+  $('autoDemoBtn').addEventListener('click', runAutoDemoShowcase);
 
   $('resetBtn').addEventListener('click', async () => {
     const res = await fetch('/api/clinic/reset', { method: 'POST' });
@@ -777,6 +794,40 @@ document.addEventListener('DOMContentLoaded', async () => {
     localStorage.setItem('sv_api_key', state.apiKey);
     localStorage.setItem('sv_model', state.model);
     $('settingsModal').classList.add('hidden');
-    appendMessage('system', 'Settings saved. Click Start Live Voice Session to connect.');
+    appendMessage('system', 'Settings saved. Click Go Live (Voice) to connect.');
   });
 });
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
+  document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === `tab-${tabName}`));
+}
+
+async function runAutoDemoShowcase() {
+  const btn = $('autoDemoBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Running...';
+  appendMessage('system', '▶ Starting 3-step Auto-Demo: Hinglish Triage → ⚡ Barge-in Escalation → Tanglish Pharmacy Dispense');
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  switchTab('triage');
+  await sendTextOrScenario(
+    'Namaste sister, mera naam Suresh hai, umar 48. Subah se tez bukhaar aur sookhi khansi hai, please doctor ka token bana do.',
+    'Hinglish'
+  );
+  await sleep(2200);
+  await sendTextOrScenario(
+    'Ruko ruko! Bukhaar ke saath abhi thoda saans phool raha hai aur chakkar aa raha hai — urgent check karwana hai.',
+    'Hinglish'
+  );
+  await sleep(2200);
+  switchTab('pharmacy');
+  await sendTextOrScenario(
+    'Akka, Amma-ku sugar tablet illai. Metformin 500mg stock irukka? Oru 2 strip kudunga.',
+    'Tanglish'
+  );
+  await sleep(1600);
+  switchTab('trace');
+  btn.disabled = false;
+  btn.textContent = '▶ Auto-Demo';
+}
