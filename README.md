@@ -7,6 +7,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-Express_+_WS-00d9f5?style=for-the-badge&logo=nodedotjs&logoColor=black)](https://nodejs.org/)
 [![Languages](https://img.shields.io/badge/Languages-Hinglish_%7C_Tanglish_%7C_Hindi-ffb703?style=for-the-badge)](#vernacular--barge-in-capabilities)
 [![License: MIT](https://img.shields.io/badge/License-MIT-white?style=for-the-badge)](LICENSE)
+[![Deploy to Render](https://img.shields.io/badge/Deploy_Live-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/deploy?repo=https://github.com/jaysompura95/pulsecheck)
 
 **Built for PS 04 — Open Innovation: Real-World Voice AI with Google Gemini**  
 *Zero-typing, sub-second, action-oriented voice AI for India's frontline clinics & pharmacy counters.*
